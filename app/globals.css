@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   EVENT DYNAMICS — GLOBAL DESIGN SYSTEM
+   One type scale. One spacing scale. One radius system.
+   Color tokens swap per route. Everything else is locked.
+   ───────────────────────────────────────────── */
+
+/* ── FONTS ── */
+@layer base {
+  :root {
+    /* ── TYPE SCALE (locked across all routes) ── */
+    --font-display: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+    --font-body: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), "Geist Mono", monospace;
+
+    --text-hero: clamp(3.5rem, 8vw, 8rem);
+    --text-display: clamp(2.5rem, 5vw, 5rem);
+    --text-heading: clamp(1.75rem, 3vw, 2.75rem);
+    --text-subheading: clamp(1.25rem, 2vw, 1.75rem);
+    --text-body: 1rem;
+    --text-small: 0.875rem;
+    --text-micro: 0.6875rem;
+
+    --tracking-display: -0.03em;
+    --tracking-heading: -0.02em;
+    --tracking-eyebrow: 0.16em;
+
+    --leading-display: 0.95;
+    --leading-heading: 1.1;
+    --leading-body: 1.65;
+
+    /* ── SPACING SCALE (locked) ── */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 4rem;
+    --space-xl: 6rem;
+    --space-2xl: 10rem;
+    --space-section: clamp(5rem, 10vw, 9rem);
+
+    /* ── RADIUS SYSTEM (locked: sharp + one pill for interactive) ── */
+    --radius-none: 0px;
+    --radius-sm: 2px;
+    --radius-pill: 9999px;
+    /* Cards, images: 0. Buttons: pill. Chips: pill. That is the full system. */
+
+    /* ── GOLD ACCENT (immutable across all routes) ── */
+    --gold: #c9a84c;
+    --gold-light: #dfc278;
+    --gold-dark: #a07a28;
+    --gold-muted: rgba(201, 168, 76, 0.18);
+
+    /* ── SIGNATURE THEME: HOME + CONTACT ── */
+    --base: #1a1d24;        /* graphite/gunmetal */
+    --surface: #21252e;     /* slightly lighter graphite */
+    --surface-2: #282d38;
+    --fg: #f0eee9;          /* off-white foreground */
+    --fg-muted: rgba(240, 238, 233, 0.5);
+    --fg-dim: rgba(240, 238, 233, 0.25);
+    --border: rgba(240, 238, 233, 0.08);
+    --border-accent: rgba(201, 168, 76, 0.3);
+
+    /* ── TRANSITION TIMING ── */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  /* ── CORPORATE EVENTS THEME ── */
+  [data-theme="corporate"] {
+    --base: #080808;
+    --surface: #0f0f0f;
+    --surface-2: #161616;
+    --fg: #f2f0eb;
+    --fg-muted: rgba(242, 240, 235, 0.5);
+    --fg-dim: rgba(242, 240, 235, 0.22);
+    --border: rgba(242, 240, 235, 0.07);
+    --border-accent: rgba(201, 168, 76, 0.28);
+  }
+
+  /* ── WEDDINGS THEME ── */
+  [data-theme="weddings"] {
+    --base: #eeedf0;        /* porcelain-white, cool neutral undertone */
+    --surface: #f4f3f6;
+    --surface-2: #faf9fb;
+    --fg: #1a1820;          /* near-black with cool undertone */
+    --fg-muted: rgba(26, 24, 32, 0.5);
+    --fg-dim: rgba(26, 24, 32, 0.22);
+    --border: rgba(26, 24, 32, 0.08);
+    --border-accent: rgba(201, 168, 76, 0.35);
+  }
+
+  /* ── TRAVEL THEME ── */
+  [data-theme="travel"] {
+    --base: #0a1f18;
+    --surface: #0f2a21;
+    --surface-2: #153328;
+    --fg: #e8f0ec;
+    --fg-muted: rgba(232, 240, 236, 0.5);
+    --fg-dim: rgba(232, 240, 236, 0.22);
+    --border: rgba(232, 240, 236, 0.07);
+    --border-accent: rgba(201, 168, 76, 0.3);
+  }
+
+  /* ── DYNAMIC AV THEME ── */
+  [data-theme="av"] {
+    --base: #0e0a1a;
+    --surface: #160f28;
+    --surface-2: #1e1535;
+    --fg: #ede9f8;
+    --fg-muted: rgba(237, 233, 248, 0.5);
+    --fg-dim: rgba(237, 233, 248, 0.22);
+    --border: rgba(237, 233, 248, 0.07);
+    --border-accent: rgba(201, 168, 76, 0.28);
+  }
+
+  /* ── BASE RESETS ── */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--base);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-heading);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--gold-muted);
+    color: var(--fg);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--base); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 999px; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── UTILITY CLASSES ── */
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body    { font-family: var(--font-body); }
+  .font-mono    { font-family: var(--font-mono); }
+
+  .text-hero      { font-size: var(--text-hero); letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
+  .text-display   { font-size: var(--text-display); letter-spacing: var(--tracking-display); line-height: var(--leading-heading); }
+  .text-heading   { font-size: var(--text-heading); letter-spacing: var(--tracking-heading); }
+  .text-subheading{ font-size: var(--text-subheading); }
+  .text-micro     { font-size: var(--text-micro); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+
+  .text-fg        { color: var(--fg); }
+  .text-fg-muted  { color: var(--fg-muted); }
+  .text-fg-dim    { color: var(--fg-dim); }
+  .text-gold      { color: var(--gold); }
+
+  .bg-base        { background-color: var(--base); }
+  .bg-surface     { background-color: var(--surface); }
+  .bg-surface-2   { background-color: var(--surface-2); }
+
+  .border-theme   { border-color: var(--border); }
+  .border-gold    { border-color: var(--border-accent); }
+
+  .section-pad    { padding-top: var(--space-section); padding-bottom: var(--space-section); }
+  .container-wide { max-width: 1400px; margin-left: auto; margin-right: auto; padding-left: clamp(1.25rem, 5vw, 4rem); padding-right: clamp(1.25rem, 5vw, 4rem); }
+
+  /* Gold horizontal rule */
+  .rule-gold { height: 1px; background: linear-gradient(90deg, var(--gold) 0%, transparent 100%); }
+
+  /* Kinetic underline on hover */
+  .hover-line {
+    position: relative;
+    display: inline-block;
+  }
+  .hover-line::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.4s var(--ease-out-expo);
+  }
+  .hover-line:hover::after { width: 100%; }
+}
